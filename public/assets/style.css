@@ -1,0 +1,174 @@
+:root {
+    --bg-1: #e7f6f2;
+    --bg-2: #fef6e4;
+    --ink: #1e293b;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --danger: #b91c1c;
+    --ok: #166534;
+    --card: rgba(255, 255, 255, 0.86);
+    --border: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 20%, #fde68a 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, #99f6e4 0%, transparent 40%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 740px;
+}
+
+.panel {
+    background: var(--card);
+    backdrop-filter: blur(7px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.15);
+    animation: pop-in 0.45s ease-out;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-family: 'Literata', serif;
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+}
+
+.subtitle {
+    margin-top: 0;
+    color: #475569;
+}
+
+.switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.switcher-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.switcher-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.feedback {
+    min-height: 24px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.feedback.success {
+    color: var(--ok);
+}
+
+.feedback.error {
+    color: var(--danger);
+}
+
+.form-card {
+    display: none;
+    gap: 10px;
+}
+
+.form-card.visible {
+    display: grid;
+    animation: fade-up 0.35s ease;
+}
+
+.form-card h2 {
+    margin: 8px 0 4px;
+    font-size: 1.2rem;
+}
+
+label {
+    font-size: 0.93rem;
+    margin-top: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+input:focus {
+    outline: 2px solid rgba(15, 118, 110, 0.22);
+    border-color: var(--primary);
+}
+
+.primary-btn {
+    margin-top: 16px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.05);
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .panel {
+        padding: 18px;
+        border-radius: 18px;
+    }
+}

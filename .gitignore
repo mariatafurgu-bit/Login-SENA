@@ -1,0 +1,6 @@
+# Configuracion local opcional
+config/local.php
+
+# Archivos de sistema en Windows
+Thumbs.db
+desktop.ini
