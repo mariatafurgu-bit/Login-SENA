@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Metadatos base para codificacion y diseno responsive -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evidencia AA5 EV01 - Registro e Inicio de Sesion</title>
+    <title>Registro e Inicio de Sesion</title>
+    <!-- Carga de tipografias para la interfaz -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos principal del frontend -->
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <!-- Contenedor principal de la aplicacion -->
     <main class="app-shell">
         <section class="panel">
             <h1>Servicio Web de Autenticacion</h1>
-            <p class="subtitle">Evidencia GA7-220501096-AA5-EV01</p>
 
+            <!-- Botones para alternar entre formulario de login y registro -->
             <div class="switcher">
                 <button id="btnShowLogin" class="switcher-btn active" type="button">Iniciar sesion</button>
                 <button id="btnShowRegister" class="switcher-btn" type="button">Registrar</button>
             </div>
 
+            <!-- Zona de mensajes (exito/error) mostrados al usuario -->
             <div id="feedback" class="feedback" aria-live="polite"></div>
 
+            <!-- Formulario de inicio de sesion -->
             <form id="loginForm" class="form-card visible">
                 <h2>Login</h2>
                 <label for="loginUsername">Usuario</label>
@@ -33,6 +39,7 @@
                 <button type="submit" class="primary-btn">Entrar</button>
             </form>
 
+            <!-- Formulario de registro de nuevo usuario -->
             <form id="registerForm" class="form-card">
                 <h2>Registro</h2>
                 <label for="regUsername">Nombre de usuario</label>
@@ -62,12 +69,14 @@
     </main>
 
     <script>
+        // Referencias a elementos del DOM que se usan en los eventos.
         const loginForm = document.getElementById('loginForm');
         const registerForm = document.getElementById('registerForm');
         const btnShowLogin = document.getElementById('btnShowLogin');
         const btnShowRegister = document.getElementById('btnShowRegister');
         const feedback = document.getElementById('feedback');
 
+        // Muestra un mensaje en pantalla con estilo de exito o error.
         function setFeedback(message, type) {
             feedback.textContent = message;
             feedback.className = 'feedback ' + type;
@@ -89,9 +98,11 @@
         btnShowLogin.addEventListener('click', () => showForm('login'));
         btnShowRegister.addEventListener('click', () => showForm('register'));
 
+        // Envia los datos del formulario de registro al endpoint de la API.
         registerForm.addEventListener('submit', async (event) => {
             event.preventDefault();
 
+            // Arma el payload JSON con todos los campos solicitados.
             const payload = {
                 username: document.getElementById('regUsername').value.trim(),
                 nombre: document.getElementById('regNombre').value.trim(),
@@ -103,7 +114,8 @@
             };
 
             try {
-                const response = await fetch('../api/register.php', {
+                // Llama al endpoint publico de registro.
+                const response = await fetch('api/register.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -119,10 +131,12 @@
                     setFeedback(result.message, 'error');
                 }
             } catch (error) {
+                // Error de red o servidor no disponible.
                 setFeedback('No se pudo conectar con el servicio de registro.', 'error');
             }
         });
 
+        // Envia usuario y contrasena para validar autenticacion.
         loginForm.addEventListener('submit', async (event) => {
             event.preventDefault();
 
@@ -132,7 +146,8 @@
             };
 
             try {
-                const response = await fetch('../api/login.php', {
+                // Llama al endpoint publico de login.
+                const response = await fetch('api/login.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -148,6 +163,7 @@
                     setFeedback(result.message, 'error');
                 }
             } catch (error) {
+                // Error de red o servidor no disponible.
                 setFeedback('No se pudo conectar con el servicio de login.', 'error');
             }
         });

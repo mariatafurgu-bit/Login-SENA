@@ -1,3 +1,4 @@
+/* Variables globales de color y apariencia de la interfaz */
 :root {
     --bg-1: #e7f6f2;
     --bg-2: #fef6e4;
@@ -10,10 +11,12 @@
     --border: #cbd5e1;
 }
 
+/* Normaliza el modelo de caja para un layout mas consistente */
 * {
     box-sizing: border-box;
 }
 
+/* Fondo general y centrado del panel principal */
 body {
     margin: 0;
     min-height: 100vh;
@@ -28,11 +31,13 @@ body {
     padding: 20px;
 }
 
+/* Limita el ancho del contenido para mejor lectura */
 .app-shell {
     width: 100%;
     max-width: 740px;
 }
 
+/* Tarjeta principal donde viven los formularios */
 .panel {
     background: var(--card);
     backdrop-filter: blur(7px);
@@ -43,6 +48,7 @@ body {
     animation: pop-in 0.45s ease-out;
 }
 
+/* Titulo principal del modulo */
 h1 {
     margin-top: 0;
     margin-bottom: 6px;
@@ -55,6 +61,7 @@ h1 {
     color: #475569;
 }
 
+/* Contenedor de botones para cambiar entre login y registro */
 .switcher {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -62,6 +69,7 @@ h1 {
     margin: 20px 0;
 }
 
+/* Boton base del selector */
 .switcher-btn {
     border: 1px solid var(--border);
     background: #fff;
@@ -74,46 +82,55 @@ h1 {
     transition: 0.2s ease;
 }
 
+/* Estado activo del selector */
 .switcher-btn.active {
     background: var(--primary);
     color: #fff;
     border-color: var(--primary);
 }
 
+/* Zona donde se muestran mensajes al usuario */
 .feedback {
     min-height: 24px;
     margin-bottom: 10px;
     font-weight: 600;
 }
 
+/* Color para mensajes exitosos */
 .feedback.success {
     color: var(--ok);
 }
 
+/* Color para mensajes de error */
 .feedback.error {
     color: var(--danger);
 }
 
+/* Por defecto se ocultan formularios hasta marcar uno como visible */
 .form-card {
     display: none;
     gap: 10px;
 }
 
+/* Activa el formulario seleccionado y aplica animacion */
 .form-card.visible {
     display: grid;
     animation: fade-up 0.35s ease;
 }
 
+/* Ajustes visuales del subtitulo de formulario */
 .form-card h2 {
     margin: 8px 0 4px;
     font-size: 1.2rem;
 }
 
+/* Etiquetas de los campos */
 label {
     font-size: 0.93rem;
     margin-top: 6px;
 }
 
+/* Campos de entrada */
 input {
     width: 100%;
     padding: 10px 12px;
@@ -123,11 +140,13 @@ input {
     background: rgba(255, 255, 255, 0.95);
 }
 
+/* Estado focus para mejor accesibilidad visual */
 input:focus {
     outline: 2px solid rgba(15, 118, 110, 0.22);
     border-color: var(--primary);
 }
 
+/* Boton principal de envio */
 .primary-btn {
     margin-top: 16px;
     border: none;
@@ -140,10 +159,12 @@ input:focus {
     letter-spacing: 0.2px;
 }
 
+/* Efecto visual al pasar el mouse sobre el boton */
 .primary-btn:hover {
     filter: brightness(1.05);
 }
 
+/* Animacion de aparicion vertical para formularios */
 @keyframes fade-up {
     from {
         opacity: 0;
@@ -155,6 +176,7 @@ input:focus {
     }
 }
 
+/* Animacion de entrada del panel principal */
 @keyframes pop-in {
     from {
         opacity: 0;
@@ -166,6 +188,7 @@ input:focus {
     }
 }
 
+/* Ajustes para pantallas pequenas */
 @media (max-width: 640px) {
     .panel {
         padding: 18px;
