@@ -1,0 +1,211 @@
+﻿{
+  "info": {
+    "name": "GA7-220501096-AA5-EV02 API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleccion para pruebas de registro, login y CRUD de usuarios."
+  },
+  "item": [
+    {
+      "name": "Registro - Exitoso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"usuario_postman\",\n  \"nombre\": \"Maria\",\n  \"apellido\": \"Tafur\",\n  \"correo\": \"maria.postman@example.com\",\n  \"telefono\": \"3001234567\",\n  \"password\": \"123456\",\n  \"confirm_password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/register.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "register.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Registro - Usuario Duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"usuario_postman\",\n  \"nombre\": \"Maria\",\n  \"apellido\": \"Tafur\",\n  \"correo\": \"maria.postman@example.com\",\n  \"telefono\": \"3001234567\",\n  \"password\": \"123456\",\n  \"confirm_password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/register.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "register.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login - Exitoso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"usuario_postman\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login - Fallido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"usuario_postman\",\n  \"password\": \"incorrecta\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Usuarios - GET Listado",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/users.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Usuarios - GET por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/users.php?id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Usuarios - PUT Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"usuario_editado\",\n  \"nombre\": \"Maria\",\n  \"apellido\": \"Tafur\",\n  \"correo\": \"maria.editada@example.com\",\n  \"telefono\": \"3015556677\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users.php?id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Usuarios - DELETE",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users.php?id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
